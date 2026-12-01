@@ -4,7 +4,7 @@
   "description": "Example applications for Karafka framework",
   "private": true,
   "dependencies": {
-    "lostconf": "0.4.0"
+    "lostconf": "0.5.0"
   },
   "scripts": {
     "lostconf": "lostconf --fail-on-stale"
