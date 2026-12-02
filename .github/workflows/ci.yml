@@ -58,6 +58,7 @@ jobs:
       fail-fast: false
       matrix:
         ruby:
+          - '4.1.0-preview1'
           - '4.0'
           - '3.4'
           - '3.3'
@@ -83,8 +84,8 @@ jobs:
       - name: Bundle install
         run: |
           cd v2.5-non-rails
-          # For Ruby 4.0, use local gem path to avoid permission issues with default gems
-          if [ "${{ matrix.ruby }}" = "4.0" ]; then
+          # For Ruby 4.0+, use local gem path to avoid permission issues with default gems
+          if [ "${{ matrix.ruby }}" = "4.0" ] || [ "${{ matrix.ruby }}" = "4.1.0-preview1" ]; then
             bundle config set path vendor/bundle
           fi
           bundle config set without development
@@ -124,6 +125,7 @@ jobs:
       fail-fast: false
       matrix:
         ruby:
+          - '4.1.0-preview1'
           - '4.0'
           - '3.4'
           - '3.3'
@@ -148,8 +150,8 @@ jobs:
       - name: Bundle install
         run: |
           cd v2.5-rails
-          # For Ruby 4.0, use local gem path to avoid permission issues with default gems
-          if [ "${{ matrix.ruby }}" = "4.0" ]; then
+          # For Ruby 4.0+, use local gem path to avoid permission issues with default gems
+          if [ "${{ matrix.ruby }}" = "4.0" ] || [ "${{ matrix.ruby }}" = "4.1.0-preview1" ]; then
             bundle config set path vendor/bundle
           fi
           bundle config set without development
