@@ -119,7 +119,7 @@ Committing the consumer offset in the same transaction (exactly-once) is a **Pro
 
 The Web UI is mounted at `/karafka`. Watch the lag of the `payments` group during a gateway pause, the errors of declined cards and the swarm nodes.
 
-The `notifications` group shows a lag of 1 per partition that does not go to 0. Each `InventoryConsumer` transaction (see [Producer transactions](#producer-transactions)) leaves a system record in the topic partition: it takes an offset but reaches no consumer. The group commits that offset, one below the high watermark. This is expected, not a stuck consumer.
+The `notifications` group shows a lag of 1 per partition that does not go to 0. Each `InventoryConsumer` transaction (see [Producer transactions](#producer-transactions)) leaves a system record in the `notifications` partition it writes to: it takes an offset but reaches no consumer. This is expected, not a stuck consumer.
 
 - Code: `config/routes.rb`, `karafka.rb` (`Karafka::Web.enable!`)
 - Docs: [Web UI](https://karafka.io/docs/Web-UI-Getting-Started/)
