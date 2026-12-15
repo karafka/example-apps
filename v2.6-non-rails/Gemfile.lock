@@ -103,7 +103,7 @@ GEM
     rake (13.4.2)
     reline (0.7.0)
       io-console (~> 0.5)
-    rexml (3.4.4)
+    rexml (3.4.8)
     roda (3.110.0)
       rack
     rspec (3.13.2)
