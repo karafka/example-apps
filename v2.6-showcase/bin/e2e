@@ -6,10 +6,12 @@
 # Expects `bin/bootstrap` to have run. Starts both servers, places orders over HTTP and waits
 # until every order went through the whole flow.
 
+# The environment must load first: it runs `bundler/setup`. Requiring a default gem (json)
+# before it can activate a newer installed copy and make `bundler/setup` raise Gem::LoadError.
+require_relative '../config/environment'
+
 require 'json'
 require 'net/http'
-
-require_relative '../config/environment'
 
 ROOT = File.expand_path('..', __dir__)
 PORT = 3100
