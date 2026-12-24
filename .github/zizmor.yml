@@ -1,0 +1,7 @@
+# zizmor configuration (https://docs.zizmor.sh/configuration/).
+rules:
+  # The `self-repository` audit wants local actions referenced with GitHub's
+  # newer `uses: $/.github/actions/x` form; actionlint rejects that form, so
+  # local actions keep the `./` form. Off until actionlint supports `$/`.
+  self-repository:
+    disable: true
