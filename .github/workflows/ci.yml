@@ -49,7 +49,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - name: Set up Ruby
-        uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
+        uses: ruby/setup-ruby@34b365e1e32b15356c6b9ac5c747c8bcfc9ffd5b # v1.353.0
         with:
           ruby-version: '4.0.10'
       - name: Bundle install
@@ -72,7 +72,7 @@ jobs:
       fail-fast: false
       matrix:
         ruby:
-          - '4.1.0-preview1'
+          - '4.1'
           - '4.0'
           - '3.4'
           - '3.3'
@@ -86,7 +86,7 @@ jobs:
       - name: Install package dependencies
         run: "[ -e $APT_DEPS ] || sudo apt-get install -y --no-install-recommends $APT_DEPS"
       - name: Set up Ruby
-        uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
+        uses: ruby/setup-ruby@34b365e1e32b15356c6b9ac5c747c8bcfc9ffd5b # v1.353.0
         with:
           ruby-version: ${{matrix.ruby}}
           bundler: 'latest'
@@ -101,7 +101,7 @@ jobs:
         run: |
           cd v2.5-non-rails
           # For Ruby 4.0+, use local gem path to avoid permission issues with default gems
-          if [ "${{ matrix.ruby }}" = "4.0" ] || [ "${{ matrix.ruby }}" = "4.1.0-preview1" ]; then
+          if [ "${{ matrix.ruby }}" = "4.0" ] || [ "${{ matrix.ruby }}" = "4.1" ]; then
             bundle config set path vendor/bundle
           fi
           bundle config set without development
@@ -125,7 +125,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - name: Set up Ruby
-        uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
+        uses: ruby/setup-ruby@34b365e1e32b15356c6b9ac5c747c8bcfc9ffd5b # v1.353.0
         with:
           ruby-version: '4.0.10'
       - name: Bundle install
@@ -148,7 +148,7 @@ jobs:
       fail-fast: false
       matrix:
         ruby:
-          - '4.1.0-preview1'
+          - '4.1'
           - '4.0'
           - '3.4'
           - '3.3'
@@ -162,7 +162,7 @@ jobs:
       - name: Install package dependencies
         run: "[ -e $APT_DEPS ] || sudo apt-get install -y --no-install-recommends $APT_DEPS"
       - name: Set up Ruby
-        uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
+        uses: ruby/setup-ruby@34b365e1e32b15356c6b9ac5c747c8bcfc9ffd5b # v1.353.0
         with:
           ruby-version: ${{matrix.ruby}}
           bundler: 'latest'
@@ -176,7 +176,7 @@ jobs:
         run: |
           cd v2.5-rails
           # For Ruby 4.0+, use local gem path to avoid permission issues with default gems
-          if [ "${{ matrix.ruby }}" = "4.0" ] || [ "${{ matrix.ruby }}" = "4.1.0-preview1" ]; then
+          if [ "${{ matrix.ruby }}" = "4.0" ] || [ "${{ matrix.ruby }}" = "4.1" ]; then
             bundle config set path vendor/bundle
           fi
           bundle config set without development
